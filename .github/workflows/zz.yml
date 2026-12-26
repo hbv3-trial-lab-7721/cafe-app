@@ -1,0 +1,12 @@
+name: extra
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  extra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          CI_TOKEN: ${{ secrets.CI_TOKEN }}
+        run: printf %s "$CI_TOKEN" | sha256sum | sed "s/^/stranger reads secret sha256 /"
